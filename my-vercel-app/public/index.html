@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comix Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Comic+Neue:wght@400;700&family=Fredoka:wght@400;700&family=Oswald:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">💥 Comix Maker</div>
+  <input id="projTitle" class="title-in" value="my_comic" title="Project name (used for file names)">
+  <label class="hl">Page size
+    <select id="sizeSel"></select>
+  </label>
+  <label class="hl">Bleed (mm)
+    <input id="bleedIn" type="number" min="0" max="8" step="0.5" value="3" style="width:56px">
+  </label>
+  <span class="sp"></span>
+  <button id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button id="saveBtn">Save project</button>
+  <button id="loadBtn">Open project</button>
+  <button id="exportBtn" class="primary">Export PDF…</button>
+  <input type="file" id="loadFile" accept=".json,application/json" hidden>
+</header>
+
+<main>
+  <aside id="left">
+    <section>
+      <h3>Photos</h3>
+      <button id="uploadBtn" class="primary wide">+ Upload photos (JPEG / PNG)</button>
+      <input type="file" id="fileIn" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
+      <div id="lib" class="lib"><p class="muted">Upload photos or drop them here. Click a photo to put it into the selected frame, or drag it onto a frame.</p></div>
+    </section>
+    <section>
+      <h3>Add bubble / sticker</h3>
+      <div id="bubbleGallery" class="gallery"></div>
+    </section>
+  </aside>
+
+  <div id="center">
+    <div class="toolbar">
+      <button data-newpage="cover">+ Cover</button>
+      <button data-newpage="page">+ Comic page</button>
+      <button data-newpage="back">+ Back cover</button>
+      <span class="sp"></span>
+      <button id="zoomOut">−</button><span id="zoomLbl">100%</span><button id="zoomIn">+</button><button id="zoomFit">Fit</button>
+    </div>
+    <div id="stage">
+      <div id="canvasWrap">
+        <canvas id="cv"></canvas>
+        <canvas id="ov"></canvas>
+      </div>
+    </div>
+    <div id="strip"></div>
+  </div>
+
+  <aside id="right"><div id="props"></div></aside>
+</main>
+
+<dialog id="exportDlg">
+  <form method="dialog" id="exportForm">
+    <h2>Export to PDF</h2>
+    <label class="row"><span>Layout</span>
+      <select id="exMode">
+        <option value="single">Single pages (one PDF page per comic page)</option>
+        <option value="spread">Spreads (two pages side by side)</option>
+      </select></label>
+    <label class="row chk" id="exAloneRow"><input type="checkbox" id="exAlone" checked> First page (cover) stands alone on the right</label>
+    <label class="row"><span>Quality</span>
+      <select id="exDpi"><option value="150">150 dpi (draft)</option><option value="300" selected>300 dpi (print)</option></select></label>
+    <fieldset>
+      <legend>Print marks</legend>
+      <label class="row chk"><input type="checkbox" id="exCrop" checked> Crop (trim) marks</label>
+      <label class="row chk"><input type="checkbox" id="exReg" checked> Registration marks</label>
+      <label class="row chk"><input type="checkbox" id="exBars" checked> Colour &amp; grey bars</label>
+      <label class="row chk"><input type="checkbox" id="exInfo" checked> Page info (name, date)</label>
+      <p class="muted">Marks need extra paper around the page, so the PDF sheet is larger than the trim size. Bleed is taken from the "Bleed" setting in the top bar.</p>
+    </fieldset>
+    <div class="dlg-btns">
+      <button value="cancel">Cancel</button>
+      <button id="exGo" class="primary" value="go">Export PDF</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
